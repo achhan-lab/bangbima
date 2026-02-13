@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "nama": "Gantungan Akrilik",
+      "harga": 5000,
+      "stok": 100,
+      "deskripsi": "Custom print full color",
+      "kategori": "gantungan",
+      "gambar": "",
+      "icon": "<svg class=\"w-24 h-24 text-magenta/40\" fill=\"currentColor\" viewBox=\"0 0 20 20\"><path d=\"M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z\"/></svg>",
+      "warna": "magenta"
+    },
+    {
+      "nama": "Spanduk Banner",
+      "harga": 45000,
+      "stok": 50,
+      "deskripsi": "Flexi 280gr, 1x1 meter",
+      "kategori": "banner",
+      "gambar": "",
+      "icon": "<svg class=\"w-24 h-24 text-cyan/40\" fill=\"currentColor\" viewBox=\"0 0 20 20\"><path fill-rule=\"evenodd\" d=\"M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z\" clip-rule=\"evenodd\"/></svg>",
+      "warna": "cyan"
+    },
+    {
+      "nama": "Desain Logo",
+      "harga": 150000,
+      "stok": 999,
+      "deskripsi": "Include 3 revisi",
+      "kategori": "desain",
+      "gambar": "",
+      "icon": "<svg class=\"w-24 h-24 text-yellow/60\" fill=\"currentColor\" viewBox=\"0 0 20 20\"><path fill-rule=\"evenodd\" d=\"M4 2a2 2 0 00-2 2v11a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.757l4.9-4.9a2 2 0 000-2.828L13.485 5.1a2 2 0 00-2.828 0L10 5.757v8.486zM16 18H9.071l6-6H16a2 2 0 012 2v2a2 2 0 01-2 2z\" clip-rule=\"evenodd\"/></svg>",
+      "warna": "yellow"
+    },
+    {
+      "nama": "Tote Bag Custom",
+      "harga": 25000,
+      "stok": 75,
+      "deskripsi": "Sablon 1-2 warna",
+      "kategori": "merchandise",
+      "gambar": "",
+      "icon": "<svg class=\"w-24 h-24 text-magenta/40\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z\"/></svg>",
+      "warna": "magenta"
+    },
+    {
+      "nama": "Gantungan Karet",
+      "harga": 7500,
+      "stok": 150,
+      "deskripsi": "Rubber material 2D/3D",
+      "kategori": "gantungan",
+      "gambar": "",
+      "icon": "<svg class=\"w-24 h-24 text-cyan/40\" fill=\"currentColor\" viewBox=\"0 0 20 20\"><path d=\"M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z\"/></svg>",
+      "warna": "cyan"
+    },
+    {
+      "nama": "X-Banner",
+      "harga": 85000,
+      "stok": 30,
+      "deskripsi": "60x160cm + stand",
+      "kategori": "banner",
+      "gambar": "",
+      "icon": "<svg class=\"w-24 h-24 text-yellow/60\" fill=\"currentColor\" viewBox=\"0 0 20 20\"><path fill-rule=\"evenodd\" d=\"M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z\" clip-rule=\"evenodd\"/></svg>",
+      "warna": "yellow"
+    },
+    {
+      "nama": "Desain Sticker",
+      "harga": 75000,
+      "stok": 999,
+      "deskripsi": "Custom die-cut",
+      "kategori": "desain",
+      "gambar": "",
+      "icon": "<svg class=\"w-24 h-24 text-magenta/40\" fill=\"currentColor\" viewBox=\"0 0 20 20\"><path fill-rule=\"evenodd\" d=\"M4 2a2 2 0 00-2 2v11a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.757l4.9-4.9a2 2 0 000-2.828L13.485 5.1a2 2 0 00-2.828 0L10 5.757v8.486zM16 18H9.071l6-6H16a2 2 0 012 2v2a2 2 0 01-2 2z\" clip-rule=\"evenodd\"/></svg>",
+      "warna": "magenta"
+    },
+    {
+      "nama": "Mug Printing",
+      "harga": 35000,
+      "stok": 60,
+      "deskripsi": "Sublim full color",
+      "kategori": "merchandise",
+      "gambar": "",
+      "icon": "<svg class=\"w-24 h-24 text-cyan/40\" fill=\"currentColor\" viewBox=\"0 0 20 20\"><path fill-rule=\"evenodd\" d=\"M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z\" clip-rule=\"evenodd\"/><path d=\"M15 7h1a2 2 0 012 2v5.5a1.5 1.5 0 01-3 0V7z\"/></svg>",
+      "warna": "cyan"
+    }
+  ]
+}

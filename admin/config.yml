@@ -1,0 +1,27 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "produk"
+    label: "Produk"
+    files:
+      - file: "data/products.json"
+        label: "Daftar Produk"
+        name: "products"
+        fields:
+          - label: "Produk"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Nama", name: "nama", widget: "string" }
+              - { label: "Harga", name: "harga", widget: "number" }
+              - { label: "Stok", name: "stok", widget: "number", default: 100 }
+              - { label: "Deskripsi", name: "deskripsi", widget: "text" }
+              - { label: "Kategori", name: "kategori", widget: "select", options: ["gantungan", "banner", "desain", "merchandise"] }
+              - { label: "Gambar", name: "gambar", widget: "image", required: false }
+              - { label: "Icon SVG", name: "icon", widget: "text", required: false, hint: "SVG icon untuk preview (opsional)" }
+              - { label: "Warna", name: "warna", widget: "select", options: ["magenta", "cyan", "yellow"], default: "magenta" }

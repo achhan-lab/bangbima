@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Produk - ILOKUS Promosolution</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Space Grotesk', 'sans-serif'], body: ['DM Sans', 'sans-serif'] },
+          colors: { magenta: '#E91E63', cyan: '#00BCD4', yellow: '#FFD600', dark: '#1a1a1a', light: '#FAFAFA', gray: '#757575' }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root { --magenta: #E91E63; --cyan: #00BCD4; --yellow: #FFD600; --dark: #1a1a1a; --light: #FAFAFA; }
+    * { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background-color: var(--light); }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    .float-animation { animation: float 5s ease-in-out infinite; }
+    
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    
+    .blob { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    .blob-2 { border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%; }
+    
+    .product-card { transition: all 0.4s ease; }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(233,30,99,0.2); }
+    
+    .filter-btn { transition: all 0.3s ease; }
+    .filter-btn.active { background: linear-gradient(135deg, var(--magenta), var(--cyan)); color: white; }
+    
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-cream text-ocean overflow-x-hidden">
+  
+  <!-- Floating Decorative -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute top-32 right-20 w-48 h-48 bg-cyan/10 blob float-animation"></div>
+    <div class="absolute top-1/2 left-10 w-32 h-32 bg-magenta/10 blob-2 float-animation" style="animation-delay: -2s;"></div>
+    <div class="absolute bottom-32 right-1/3 w-40 h-40 bg-yellow/10 blob float-animation" style="animation-delay: -3s;"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="flex items-center gap-2">
+          <svg class="w-10 h-10 md:w-12 md:h-12" viewBox="0 0 100 100" fill="none">
+            <path d="M50 10 L30 40 Q40 45 50 50 Q60 45 70 40 Z" fill="url(#gradient1)"/>
+            <path d="M30 40 L35 70 Q42.5 72.5 50 75 L50 50 Q40 45 30 40 Z" fill="#00BCD4"/>
+            <path d="M70 40 L65 70 Q57.5 72.5 50 75 L50 50 Q60 45 70 40 Z" fill="#FFD600"/>
+            <ellipse cx="50" cy="75" rx="15" ry="8" fill="#E91E63"/>
+            <defs>
+              <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#00BCD4"/>
+                <stop offset="50%" style="stop-color:#E91E63"/>
+                <stop offset="100%" style="stop-color:#FFD600"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="flex flex-col leading-tight">
+            <span class="font-display font-bold text-xl md:text-2xl text-dark">ILOKUS</span>
+          </div>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-8">
+          <a href="katalog.html" class="font-medium text-magenta">Katalog</a>
+          <a href="kategori.html" class="font-medium text-gray hover:text-magenta transition-colors">Kategori</a>
+          <a href="tentang.html" class="font-medium text-gray hover:text-magenta transition-colors">Tentang</a>
+          <a href="kontak.html" class="font-medium text-gray hover:text-magenta transition-colors">Kontak</a>
+        </div>
+        
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-peach transition-colors" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-lg border-t border-gray/10">
+      <div class="px-4 py-4 space-y-3">
+        <a href="katalog.html" class="block py-2 px-4 rounded-lg bg-magenta/10 font-medium text-magenta">Katalog</a>
+        <a href="kategori.html" class="block py-2 px-4 rounded-lg hover:bg-gray/5 transition-colors font-medium">Kategori</a>
+        <a href="tentang.html" class="block py-2 px-4 rounded-lg hover:bg-gray/5 transition-colors font-medium">Tentang</a>
+        <a href="kontak.html" class="block py-2 px-4 rounded-lg hover:bg-gray/5 transition-colors font-medium">Kontak</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-28 md:pt-36 pb-12 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center reveal">
+        <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-dark mb-4">Katalog Produk</h1>
+        <p class="text-lg text-gray max-w-2xl mx-auto">Temukan produk promosi & merchandise terbaik untuk bisnis Anda</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter -->
+  <section class="py-8 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap gap-3 justify-center reveal">
+        <button class="filter-btn active px-6 py-2.5 rounded-full bg-white border-2 border-gray/20 font-medium hover:border-magenta" data-filter="semua">Semua</button>
+        <button class="filter-btn px-6 py-2.5 rounded-full bg-white border-2 border-gray/20 font-medium hover:border-magenta" data-filter="gantungan">Gantungan Kunci</button>
+        <button class="filter-btn px-6 py-2.5 rounded-full bg-white border-2 border-gray/20 font-medium hover:border-magenta" data-filter="banner">Banner</button>
+        <button class="filter-btn px-6 py-2.5 rounded-full bg-white border-2 border-gray/20 font-medium hover:border-magenta" data-filter="desain">Desain</button>
+        <button class="filter-btn px-6 py-2.5 rounded-full bg-white border-2 border-gray/20 font-medium hover:border-magenta" data-filter="merchandise">Merchandise</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="py-12 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Products will be loaded dynamically from data/products.json -->
+      </div>
+
+      <!-- Load More -->
+      <div class="text-center mt-12 reveal">
+        <button class="inline-flex items-center justify-center px-8 py-4 bg-white text-dark font-semibold rounded-2xl border-2 border-gray/20 hover:border-magenta hover:bg-magenta/5 transition-all shadow-lg">
+          Lihat Lebih Banyak
+          <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-12 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none">
+              <path d="M50 10 L30 40 Q40 45 50 50 Q60 45 70 40 Z" fill="url(#grad1)"/>
+              <path d="M30 40 L35 70 Q42.5 72.5 50 75 L50 50 Q40 45 30 40 Z" fill="#00BCD4"/>
+              <path d="M70 40 L65 70 Q57.5 72.5 50 75 L50 50 Q60 45 70 40 Z" fill="#FFD600"/>
+              <ellipse cx="50" cy="75" rx="15" ry="8" fill="#E91E63"/>
+              <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#00BCD4"/><stop offset="50%" style="stop-color:#E91E63"/><stop offset="100%" style="stop-color:#FFD600"/></linearGradient></defs>
+            </svg>
+            <div class="flex flex-col leading-tight">
+              <span class="font-display font-bold text-xl">ILOKUS</span>
+            </div>
+          </div>
+          <p class="text-gray">Solusi produk promosi & merchandise terbaik untuk bisnis Anda</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3">Navigasi</h4>
+          <ul class="space-y-2 text-gray">
+            <li><a href="index.html" class="hover:text-magenta transition-colors">Home</a></li>
+            <li><a href="katalog.html" class="hover:text-magenta transition-colors">Katalog</a></li>
+            <li><a href="kategori.html" class="hover:text-magenta transition-colors">Kategori</a></li>
+            <li><a href="tentang.html" class="hover:text-magenta transition-colors">Tentang</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3">Kontak</h4>
+          <ul class="space-y-2 text-gray">
+            <li>ilokus.yana@gmail.com</li>
+            <li>+62 895-0366-3212</li>
+            <li>Jakarta, Indonesia</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3">Ikuti Kami</h4>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 bg-white/5 hover:bg-magenta rounded-lg flex items-center justify-center transition-all" aria-label="Instagram">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/><path d="M12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/5 hover:bg-magenta rounded-lg flex items-center justify-center transition-all" aria-label="Facebook">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-6 text-center text-gray text-sm">
+        <p>&copy; 2026 ILOKUS Promosolution. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

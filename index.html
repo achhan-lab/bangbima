@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ILOKUS Promosolution - Produk Promosi & Percetakan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              pink: '#E91E63',
+              cyan: '#00BCD4',
+              yellow: '#FFD600',
+              black: '#1a1a1a',
+            },
+            coral: '#E91E63',
+            teal: '#00BCD4',
+            sunny: '#FFD600',
+            mint: '#4DD0E1',
+            peach: '#FCE4EC',
+            ocean: '#1a1a1a',
+            cream: '#FAFAFA',
+            sand: '#F5F5F5',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root {
+      --coral: #E91E63;
+      --teal: #00BCD4;
+      --sunny: #FFD600;
+      --mint: #4DD0E1;
+      --peach: #FCE4EC;
+      --ocean: #1a1a1a;
+      --cream: #FAFAFA;
+    }
+    
+    * { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background-color: var(--cream); }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(-5deg); }
+    }
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pulse-scale {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    
+    .float-animation { animation: float 6s ease-in-out infinite; }
+    .float-reverse { animation: floatReverse 5s ease-in-out infinite; }
+    .spin-slow { animation: spin-slow 20s linear infinite; }
+    .pulse-glow { animation: pulse-scale 3s ease-in-out infinite; }
+    
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:active { transform: scale(0.95); }
+    
+    .blob { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    .blob-2 { border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%; }
+    
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+    .cart-bounce { animation: bounce 0.3s ease; }
+    
+    .toast { animation: slideIn 0.4s ease forwards; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--coral); }
+  </style>
+</head>
+<body class="bg-cream text-ocean overflow-x-hidden">
+  
+  <!-- Floating Decorative Elements -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute top-20 left-10 w-32 h-32 bg-coral/20 blob float-animation"></div>
+    <div class="absolute top-40 right-20 w-24 h-24 bg-teal/20 blob-2 float-reverse"></div>
+    <div class="absolute bottom-40 left-1/4 w-40 h-40 bg-sunny/20 blob spin-slow"></div>
+    <div class="absolute top-1/3 right-10 w-20 h-20 bg-mint/30 blob-2 float-animation"></div>
+    <div class="absolute bottom-20 right-1/3 w-28 h-28 bg-peach blob float-reverse"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-lg border-b border-sand/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='flame' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300BCD4'/%3E%3Cstop offset='50%25' style='stop-color:%23E91E63'/%3E%3Cstop offset='100%25' style='stop-color:%23FFD600'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23flame)' d='M100 20 L140 100 L100 140 L60 100 Z'/%3E%3Ccircle cx='100' cy='100' r='25' fill='%23E91E63'/%3E%3C/svg%3E" alt="ILOKUS" class="h-10 w-10 md:h-12 md:w-12">
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-bold text-xl md:text-2xl text-ocean">ILOKUS</span>
+          </div>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-8">
+          <a href="katalog.html" class="font-medium text-ocean/70 hover:text-coral transition-colors">Katalog</a>
+          <a href="kategori.html" class="font-medium text-ocean/70 hover:text-coral transition-colors">Kategori</a>
+          <a href="tentang.html" class="font-medium text-ocean/70 hover:text-coral transition-colors">Tentang</a>
+          <a href="kontak.html" class="font-medium text-ocean/70 hover:text-coral transition-colors">Kontak</a>
+        </div>
+        
+        <div class="flex items-center gap-4">
+          <button id="cartBtn" class="relative p-2 rounded-full bg-peach hover:bg-coral/20 transition-colors" aria-label="Keranjang belanja">
+            <svg class="w-6 h-6 text-ocean" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 bg-coral text-white text-xs font-bold rounded-full flex items-center justify-center">0</span>
+          </button>
+          
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-peach transition-colors" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="mobileMenu" class="hidden md:hidden bg-cream/95 backdrop-blur-lg border-t border-sand/50">
+      <div class="px-4 py-4 space-y-3">
+        <a href="katalog.html" class="block py-2 px-4 rounded-lg hover:bg-peach transition-colors font-medium">Katalog</a>
+        <a href="kategori.html" class="block py-2 px-4 rounded-lg hover:bg-peach transition-colors font-medium">Kategori</a>
+        <a href="tentang.html" class="block py-2 px-4 rounded-lg hover:bg-peach transition-colors font-medium">Tentang</a>
+        <a href="kontak.html" class="block py-2 px-4 rounded-lg hover:bg-peach transition-colors font-medium">Kontak</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center pt-20 md:pt-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="relative z-10 text-center lg:text-left">
+          <div class="inline-block px-4 py-2 bg-sunny/30 rounded-full mb-6">
+            <span class="font-medium text-ocean/80">✨ Solusi Promosi Terpercaya</span>
+          </div>
+          
+          <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-ocean leading-tight mb-6">
+            Wujudkan Brand
+            <span class="relative inline-block">
+              <span class="relative z-10 text-coral">Impianmu</span>
+              <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none">
+                <path d="M2 8C50 2 150 2 198 8" stroke="#FFD600" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
+          
+          <p class="text-lg md:text-xl text-ocean/60 max-w-lg mx-auto lg:mx-0 mb-8">
+            Produk promosi berkualitas - Gantungan kunci, cetak banner, desain grafis, merchandise custom, dan masih banyak lagi!
+          </p>
+          
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a href="katalog.html" class="btn-primary inline-flex items-center justify-center px-8 py-4 bg-coral text-white font-semibold rounded-2xl shadow-lg shadow-coral/30 hover:shadow-xl hover:shadow-coral/40 hover:bg-coral/90 focus:outline-none focus:ring-4 focus:ring-coral/30">
+              Jelajahi Katalog
+              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+            <a href="tentang.html" class="inline-flex items-center justify-center px-8 py-4 bg-white text-ocean font-semibold rounded-2xl border-2 border-sand hover:border-teal hover:bg-teal/5 transition-all focus:outline-none focus:ring-4 focus:ring-teal/20">
+              Tentang Kami
+            </a>
+          </div>
+          
+          <div class="flex justify-center lg:justify-start gap-8 mt-12 pt-8 border-t border-sand/50">
+            <div class="text-center">
+              <div class="font-display font-bold text-3xl md:text-4xl text-teal">300+</div>
+              <div class="text-sm text-ocean/50">Produk</div>
+            </div>
+            <div class="text-center">
+              <div class="font-display font-bold text-3xl md:text-4xl text-coral">5K+</div>
+              <div class="text-sm text-ocean/50">Klien</div>
+            </div>
+            <div class="text-center">
+              <div class="font-display font-bold text-3xl md:text-4xl text-sunny">24/7</div>
+              <div class="text-sm text-ocean/50">Support</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="relative">
+          <div class="relative z-10">
+            <div class="relative bg-gradient-to-br from-peach to-sunny/30 rounded-3xl p-8 md:p-12">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-4">
+                  <div class="bg-white rounded-2xl p-4 shadow-lg transform hover:rotate-2 transition-transform cursor-pointer">
+                    <div class="aspect-square bg-gradient-to-br from-coral/20 to-coral/5 rounded-xl mb-3 flex items-center justify-center">
+                      <svg class="w-12 h-12 text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                      </svg>
+                    </div>
+                    <div class="font-display font-semibold text-sm">Gantungan Kunci</div>
+                    <div class="text-coral font-bold">Rp 5.000</div>
+                  </div>
+                  <div class="bg-white rounded-2xl p-4 shadow-lg transform hover:-rotate-2 transition-transform cursor-pointer">
+                    <div class="aspect-square bg-gradient-to-br from-teal/20 to-teal/5 rounded-xl mb-3 flex items-center justify-center">
+                      <svg class="w-12 h-12 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                      </svg>
+                    </div>
+                    <div class="font-display font-semibold text-sm">Banner Custom</div>
+                    <div class="text-teal font-bold">Rp 50.000/m²</div>
+                  </div>
+                </div>
+                <div class="space-y-4 pt-8">
+                  <div class="bg-white rounded-2xl p-4 shadow-lg transform hover:-rotate-2 transition-transform cursor-pointer">
+                    <div class="aspect-square bg-gradient-to-br from-sunny/30 to-sunny/5 rounded-xl mb-3 flex items-center justify-center">
+                      <svg class="w-12 h-12 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                      </svg>
+                    </div>
+                    <div class="font-display font-semibold text-sm">Desain Grafis</div>
+                    <div class="text-amber-500 font-bold">Rp 150.000</div>
+                  </div>
+                  <div class="bg-white rounded-2xl p-4 shadow-lg transform hover:rotate-2 transition-transform cursor-pointer">
+                    <div class="aspect-square bg-gradient-to-br from-mint/30 to-mint/5 rounded-xl mb-3 flex items-center justify-center">
+                      <svg class="w-12 h-12 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                      </svg>
+                    </div>
+                    <div class="font-display font-semibold text-sm">Merchandise</div>
+                    <div class="text-emerald-500 font-bold">Custom</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="absolute -top-4 -right-4 w-24 h-24 bg-coral/30 blob pulse-glow"></div>
+          <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-teal/20 blob-2 pulse-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Preview -->
+  <section class="py-16 md:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-ocean mb-4">Kategori Produk</h2>
+        <p class="text-ocean/60 max-w-2xl mx-auto">Berbagai produk promosi berkualitas untuk kebutuhan branding bisnis Anda</p>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <a href="kategori.html#gantungan" class="reveal reveal-delay-1 group">
+          <div class="relative bg-gradient-to-br from-coral to-coral/70 rounded-3xl p-6 md:p-8 text-white overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-coral/30">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 blob"></div>
+            <div class="relative z-10">
+              <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg md:text-xl mb-1">Gantungan Kunci</h3>
+              <p class="text-white/70 text-sm">Custom design</p>
+            </div>
+          </div>
+        </a>
+        
+        <a href="kategori.html#banner" class="reveal reveal-delay-2 group">
+          <div class="relative bg-gradient-to-br from-teal to-teal/70 rounded-3xl p-6 md:p-8 text-white overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-teal/30">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 blob-2"></div>
+            <div class="relative z-10">
+              <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg md:text-xl mb-1">Banner & Cetak</h3>
+              <p class="text-white/70 text-sm">Print berkualitas</p>
+            </div>
+          </div>
+        </a>
+        
+        <a href="kategori.html#desain" class="reveal reveal-delay-3 group">
+          <div class="relative bg-gradient-to-br from-amber-400 to-amber-500 rounded-3xl p-6 md:p-8 text-white overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-amber-400/30">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 blob"></div>
+            <div class="relative z-10">
+              <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg md:text-xl mb-1">Desain Grafis</h3>
+              <p class="text-white/70 text-sm">Logo & branding</p>
+            </div>
+          </div>
+        </a>
+        
+        <a href="kategori.html#merchandise" class="reveal reveal-delay-4 group">
+          <div class="relative bg-gradient-to-br from-rose-400 to-rose-500 rounded-3xl p-6 md:p-8 text-white overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-rose-400/30">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 blob-2"></div>
+            <div class="relative z-10">
+              <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg md:text-xl mb-1">Merchandise</h3>
+              <p class="text-white/70 text-sm">Custom produk</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      
+      <div class="text-center mt-10">
+        <a href="kategori.html" class="inline-flex items-center gap-2 px-6 py-3 bg-ocean/10 text-ocean font-semibold rounded-xl hover:bg-ocean hover:text-white transition-all">
+          Lihat Semua Kategori
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="py-16 md:py-24 bg-gradient-to-b from-cream to-peach/30 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-ocean mb-4">Produk Unggulan</h2>
+        <p class="text-ocean/60 max-w-2xl mx-auto">Produk promosi pilihan dengan kualitas terbaik dari ILOKUS Promosolution</p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="featuredProducts"></div>
+      
+      <div class="text-center mt-10">
+        <a href="katalog.html" class="btn-primary inline-flex items-center gap-2 px-8 py-4 bg-coral text-white font-semibold rounded-2xl shadow-lg shadow-coral/30 hover:shadow-xl">
+          Lihat Semua Produk
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-16 md:py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-ocean mb-4">Apa Kata Mereka</h2>
+        <p class="text-ocean/60 max-w-2xl mx-auto">Ribuan pelanggan sudah mempercayai Ilokus untuk kebutuhan home decor mereka</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal reveal-delay-1 bg-white rounded-3xl p-6 md:p-8 shadow-lg shadow-ocean/5 hover:shadow-xl transition-shadow">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ocean/70 mb-6 leading-relaxed">"Produknya berkualitas banget dan pengiriman cepat. Vas yang saya beli sekarang jadi favorit di ruang tamu!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-coral/20 rounded-full flex items-center justify-center"><span class="font-bold text-coral">SA</span></div>
+            <div><div class="font-semibold text-ocean">Sari Amelia</div><div class="text-sm text-ocean/50">Jakarta</div></div>
+          </div>
+        </div>
+        
+        <div class="reveal reveal-delay-2 bg-white rounded-3xl p-6 md:p-8 shadow-lg shadow-ocean/5 hover:shadow-xl transition-shadow">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ocean/70 mb-6 leading-relaxed">"Pelayanannya ramah dan packagingnya rapi. Lampu decor yang saya pesan sampai dalam kondisi sempurna!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-teal/20 rounded-full flex items-center justify-center"><span class="font-bold text-teal">BW</span></div>
+            <div><div class="font-semibold text-ocean">Budi Wicaksono</div><div class="text-sm text-ocean/50">Bandung</div></div>
+          </div>
+        </div>
+        
+        <div class="reveal reveal-delay-3 bg-white rounded-3xl p-6 md:p-8 shadow-lg shadow-ocean/5 hover:shadow-xl transition-shadow">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-sunny" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ocean/70 mb-6 leading-relaxed">"Sudah langganan di Ilokus! Harganya terjangkau tapi kualitasnya premium. Recommended banget!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-sunny/30 rounded-full flex items-center justify-center"><span class="font-bold text-amber-600">DP</span></div>
+            <div><div class="font-semibold text-ocean">Dewi Pratiwi</div><div class="text-sm text-ocean/50">Surabaya</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-16 md:py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal relative bg-gradient-to-br from-coral via-coral to-rose-400 rounded-3xl p-8 md:p-16 text-white overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 blob"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 blob-2"></div>
+        <div class="absolute top-1/2 right-1/4 w-24 h-24 bg-sunny/20 rounded-full"></div>
+        
+        <div class="relative z-10 text-center max-w-2xl mx-auto">
+          <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl mb-6">Dapat Diskon 20% untuk Pembelian Pertama</h2>
+          <p class="text-white/80 text-lg mb-8">Daftar newsletter dan dapatkan voucher diskon eksklusif langsung ke email kamu</p>
+          <form id="newsletterForm" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+            <input type="email" placeholder="Masukkan email kamu" required class="flex-1 px-6 py-4 rounded-2xl text-ocean placeholder-ocean/50 focus:outline-none focus:ring-4 focus:ring-white/30">
+            <button type="submit" class="btn-primary px-8 py-4 bg-ocean text-white font-semibold rounded-2xl hover:bg-ocean/90 focus:outline-none focus:ring-4 focus:ring-ocean/30 transition-all">Daftar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-ocean text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='flame' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300BCD4'/%3E%3Cstop offset='50%25' style='stop-color:%23E91E63'/%3E%3Cstop offset='100%25' style='stop-color:%23FFD600'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23flame)' d='M100 20 L140 100 L100 140 L60 100 Z'/%3E%3Ccircle cx='100' cy='100' r='25' fill='%23E91E63'/%3E%3C/svg%3E" alt="ILOKUS" class="h-10 w-10">
+            <div class="flex flex-col leading-none">
+              <span class="font-display font-bold text-2xl">ILOKUS</span>
+            </div>
+          </div>
+          <p class="mt-4 text-white/60 max-w-sm">Solusi lengkap produk promosi & percetakan berkualitas. Gantungan kunci, banner, desain grafis, dan merchandise custom untuk kebutuhan bisnis Anda.</p>
+          <div class="flex gap-4 mt-6">
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-coral transition-colors" aria-label="Instagram">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-teal transition-colors" aria-label="Facebook">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-sunny transition-colors" aria-label="WhatsApp">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="font-display font-semibold text-lg mb-4">Navigasi</h4>
+          <ul class="space-y-3">
+            <li><a href="katalog.html" class="text-white/60 hover:text-coral transition-colors">Katalog</a></li>
+            <li><a href="kategori.html" class="text-white/60 hover:text-coral transition-colors">Kategori</a></li>
+            <li><a href="tentang.html" class="text-white/60 hover:text-coral transition-colors">Tentang Kami</a></li>
+            <li><a href="kontak.html" class="text-white/60 hover:text-coral transition-colors">Kontak</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-display font-semibold text-lg mb-4">Kontak</h4>
+          <ul class="space-y-3 text-white/60">
+            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-coral flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Jakarta, Indonesia</li>
+            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-coral flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>ilokus.yana@gmail.com</li>
+            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-coral flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>+62 895-0366-3212</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/10 pt-8 text-center text-white/40 text-sm">
+        <p>&copy; 2026 ILOKUS Promosolution. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+    <div class="toast bg-ocean text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
+      <svg class="w-6 h-6 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      <span id="toastMessage">Produk ditambahkan ke keranjang</span>
+    </div>
+  </div>
+
+  <script>
+    // Product Data
+    const products = [
+      { id: 1, name: 'Monstera Deliciosa', category: 'tanaman', price: 85000, badge: 'Best Seller', color: 'from-emerald-400 to-teal', desc: 'Tanaman hias populer dengan daun unik' },
+      { id: 2, name: 'Vas Keramik Minimalis', category: 'vas', price: 120000, badge: 'New', color: 'from-coral to-rose-400', desc: 'Vas keramik dengan desain modern minimalis' },
+      { id: 3, name: 'Lampu LED Decor', category: 'lampu', price: 250000, badge: 'Hot', color: 'from-amber-400 to-orange-400', desc: 'Lampu LED dengan warna hangat untuk dekorasi' },
+      { id: 4, name: 'Frame Photo Set', category: 'decor', price: 75000, badge: '', color: 'from-rose-300 to-pink-400', desc: 'Set frame foto kayu natural 3 pcs' },
+    ];
+
+    let cart = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFeaturedProducts();
+      initScrollReveal();
+      initMobileMenu();
+      initNewsletter();
+    });
+
+    function renderFeaturedProducts() {
+      const grid = document.getElementById('featuredProducts');
+      grid.innerHTML = products.map((product, index) => `
+        <div class="reveal reveal-delay-${(index % 4) + 1} bg-white rounded-3xl overflow-hidden shadow-lg shadow-ocean/5 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group cursor-pointer">
+          <div class="relative overflow-hidden">
+            <div class="aspect-square bg-gradient-to-br ${product.color} flex items-center justify-center p-8 group-hover:scale-105 transition-transform duration-500">
+              <svg class="w-20 h-20 text-white/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9zM5.6 10.25c0 1.38 1.12 2.5 2.5 2.5.53 0 1.01-.16 1.42-.44l-.02.19c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5l-.02-.19c.4.28.89.44 1.42.44 1.38 0 2.5-1.12 2.5-2.5 0-1-.59-1.85-1.43-2.25.84-.4 1.43-1.25 1.43-2.25 0-1.38-1.12-2.5-2.5-2.5-.53 0-1.01.16-1.42.44l.02-.19C14.5 4.12 13.38 3 12 3S9.5 4.12 9.5 5.5l.02.19c-.4-.28-.89-.44-1.42-.44-1.38 0-2.5 1.12-2.5 2.5 0 1 .59 1.85 1.43 2.25-.84.4-1.43 1.25-1.43 2.25zM12 5.5c1.38 0 2.5 1.12 2.5 2.5s-1.12 2.5-2.5 2.5S9.5 9.38 9.5 8s1.12-2.5 2.5-2.5zM3 13c0 4.97 4.03 9 9 9 0-4.97-4.03-9-9-9z"/></svg>
+            </div>
+            ${product.badge ? `<span class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur text-xs font-semibold text-ocean rounded-full">${product.badge}</span>` : ''}
+          </div>
+          <div class="p-5">
+            <h3 class="font-display font-semibold text-lg text-ocean mb-1">${product.name}</h3>
+            <p class="text-sm text-ocean/50 mb-3">${product.desc}</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-lg text-coral">Rp ${product.price.toLocaleString('id-ID')}</span>
+              <button onclick="addToCart(${product.id})" class="px-4 py-2 bg-teal/10 text-teal font-semibold rounded-xl text-sm hover:bg-teal hover:text-white transition-all">Tambah</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function initScrollReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      reveals.forEach(el => observer.observe(el));
+    }
+
+    function initMobileMenu() {
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (product) {
+        const existing = cart.find(item => item.id === productId);
+        if (existing) existing.qty++;
+        else cart.push({ ...product, qty: 1 });
+        updateCartUI();
+        showToast(`${product.name} ditambahkan ke keranjang`);
+      }
+    }
+
+    function updateCartUI() {
+      const count = document.getElementById('cartCount');
+      const total = cart.reduce((sum, item) => sum + item.qty, 0);
+      count.textContent = total;
+      count.classList.add('cart-bounce');
+      setTimeout(() => count.classList.remove('cart-bounce'), 300);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function initNewsletter() {
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Terima kasih! Voucher sudah dikirim ke email kamu');
+        e.target.reset();
+      });
+    }
+  </script>
+</body>
+</html>
